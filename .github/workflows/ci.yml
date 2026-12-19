@@ -1,0 +1,55 @@
+# Independent checks on every pull request: the agent's own tests are re-run by a machine that didn't write the code.
+# Node only: this site has no Python.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --redact --no-banner --exit-code 1
+
+      # ---------- Node ----------
+      - uses: actions/setup-node@v7
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        if: hashFiles('package.json') != ''
+        run: npm ci
+      - name: Type check
+        if: hashFiles('tsconfig.json') != ''
+        run: npx tsc --noEmit
+      - name: Lint
+        if: hashFiles('package.json') != ''
+        run: npm run lint --if-present
+      - name: Unit and integration tests
+        if: hashFiles('package.json') != ''
+        run: npm test --if-present
+      - name: Build
+        if: hashFiles('package.json') != ''
+        run: npm run build --if-present
+      - name: Dependency vulnerabilities
+        if: hashFiles('package.json') != ''
+        run: npm audit --audit-level=high
+      - name: Browser tests (Playwright)
+        if: hashFiles('playwright.config.*') != ''
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test

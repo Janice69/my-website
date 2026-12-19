@@ -28,3 +28,7 @@ Sign in at `/admin` with the email and password from `.env`. You can edit the Ab
 Deploy this as a Node application rather than a static-only site. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the host's environment settings, run `npm run build`, and start with `npm start`. Keep `data/content.json` on persistent storage so edits survive restarts or redeploys.
 
 Never put the admin password, tokens, or other secrets in the repository.
+
+## Working with Claude
+
+This repo includes the agentic starter pack. Start with `HOW-TO-USE.md`; the rules agents follow are in `CLAUDE.md`.
