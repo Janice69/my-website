@@ -32,3 +32,5 @@ Never put the admin password, tokens, or other secrets in the repository.
 ## Working with Claude
 
 This repo includes the agentic starter pack. Start with `HOW-TO-USE.md`; the rules agents follow are in `CLAUDE.md`.
+
+To hand a request to the agent, open a GitHub issue with the Feature, Bug or Chore form, then add the `claude` label. The steps are in `docs/afk.md`.
