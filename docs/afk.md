@@ -49,8 +49,10 @@ computers (GitHub Actions) and reports back on the issue. Your laptop can be off
 6. Click the link, read the pull request, and merge it if you're happy. **The agent never
    approves or merges.** That stays with you.
 
-Want a change? Comment `@claude <what to change>` on the issue or the pull request.
-If the agent had questions, answer them the same way.
+Want a change? Comment `@claude <what to change>` on the **pull request**, so the agent keeps
+working on the same branch. (An `@claude` comment on the issue starts again on a fresh branch.)
+If the agent asked questions instead of building, add the answers to the issue, then remove and
+re-add the `claude` label.
 
 **One-time setup** (about 10 minutes, needs admin rights on the repository)
 

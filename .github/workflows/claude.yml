@@ -9,7 +9,8 @@
 #      link. You open the pull request, review it and merge (your second approval).
 #      The agent can never approve or merge anything.
 #
-#   Follow-ups: comment `@claude <what you want>` on the issue or the pull request.
+#   Changes after that: comment `@claude <what to change>` on the pull request, so the agent
+#   keeps working on the same branch. (An @claude comment on the issue starts a fresh branch.)
 #
 # One-time setup (owner): see docs/afk.md, "Option 2".
 name: Claude agent
@@ -76,8 +77,8 @@ jobs:
                For a feature, write `spec.md` from the issue with `Status: approved`, using
                `.claude/skills/to-spec/SKILL.md` and skipping its interview. For a bug or chore,
                write `issue.md`. If the issue is too unclear to build without guessing, do not
-               guess: ask your questions in your comment and stop. The owner answers in an
-               `@claude` comment, which starts a follow-up run.
+               guess: ask your questions in your comment and stop. The owner edits the issue to
+               answer them, then removes and re-adds the `claude` label to start again.
             3. Run `/sdlc <type> <work folder>` with these differences for a GitHub run:
                - Work on the branch this run already created. Do not create another one.
                - Skip `/test-e2e` (there is no browser here). List it under "Needs the owner".
