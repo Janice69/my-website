@@ -1,0 +1,125 @@
+# Lets you hand work to the agent from GitHub, without opening Claude Code.
+#
+#   1. Open an issue with the Feature, Bug or Chore form. Fill in the "done when" lines.
+#   2. When you're happy with what it says, add the `claude` label. Adding the label is your
+#      "go": it counts as approving the request (the first of your two approvals).
+#   3. The agent picks the loop for the issue's type (feature, bug or chore), runs /sdlc on its
+#      own branch, and keeps one comment on the issue updated as it goes.
+#   4. When it's done, that comment has a plain-English summary and a "Create pull request"
+#      link. You open the pull request, review it and merge (your second approval).
+#      The agent can never approve or merge anything.
+#
+#   Changes after that: comment `@claude <what to change>` on the pull request, so the agent
+#   keeps working on the same branch. (An @claude comment on the issue starts a fresh branch.)
+#
+# One-time setup (owner): see docs/afk.md, "Option 2".
+name: Claude agent
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+# One agent run per issue or pull request at a time.
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  # A request: someone with write access added the `claude` label to an issue.
+  run-request:
+    if: github.event_name == 'issues' && github.event.label.name == 'claude'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install packages
+        if: hashFiles('package.json') != ''
+        run: npm ci
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          # Uses your Claude subscription. To pay per use with an API key instead, swap this
+          # line for: anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          claude_args: |
+            --max-turns 200
+          prompt: |
+            The owner has handed you GitHub issue #${{ github.event.issue.number }} in
+            ${{ github.repository }} by adding the `claude` label. Read the issue and its comments.
+            Follow CLAUDE.md. The owner is not a software engineer: write every comment in plain English.
+
+            1. Pick the type, which decides the route through the loop. Use the issue's
+               `feature`, `bug` or `chore` label. If it has none, decide from what it asks and say
+               which type you chose and why.
+            2. Treat the issue as the approved request: the owner approved it by adding the label.
+               Make the work folder `.scratch/issue-${{ github.event.issue.number }}-<short-slug>/`.
+               For a feature, write `spec.md` from the issue with `Status: approved`, using
+               `.claude/skills/to-spec/SKILL.md` and skipping its interview. For a bug or chore,
+               write `issue.md`. If the issue is too unclear to build without guessing, do not
+               guess: ask your questions in your comment and stop. The owner edits the issue to
+               answer them, then removes and re-adds the `claude` label to start again.
+            3. Run `/sdlc <type> <work folder>` with these differences for a GitHub run:
+               - Work on the branch this run already created. Do not create another one.
+               - Skip `/test-e2e` (there is no browser here). List it under "Needs the owner".
+               - Stage 8: do not run `gh pr create`. Commit and push, save the pull request
+                 description to `<work folder>/pr.md`, and give a link that opens a new pull
+                 request from your branch into the default branch.
+               - Never merge, approve a pull request, or push to the default branch.
+            4. Finish your comment with: the type you picked, what you built ("Explained simply"),
+               the check results, "Needs the owner", and the pull request link.
+
+  # A follow-up: someone with write access wrote @claude in a comment or review.
+  follow-up:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install packages
+        if: hashFiles('package.json') != ''
+        run: npm ci
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 100
+            --append-system-prompt "Follow CLAUDE.md. The owner is not a software engineer: reply in plain English. Never merge or approve a pull request."

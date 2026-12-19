@@ -20,3 +20,11 @@ Format: **Term**: what it is, in one sentence. *Like:* an everyday comparison.
 **Environment variable**: a setting given to the app when it starts (like a database address or a secret key), kept out of the code. *Like:* a key handed over at the door instead of written on the wall.
 
 **Hook**: a small script Claude Code runs automatically before or after each action. *Like:* a security guard checking every bag.
+
+**GitHub Actions**: GitHub's own computers, which run jobs for you when something happens in your repository (a new pull request, a label added to an issue). *Like:* a rule in your inbox that files every email from your bank.
+
+**Workflow file**: a file in `.github/workflows/` that tells GitHub Actions what to do and when. *Like:* a recipe card pinned in the kitchen.
+
+**Label**: a coloured tag on a GitHub issue. Adding the `claude` label hands the issue to the agent. *Like:* a sticky note saying "for Sam" on a folder.
+
+**Repository secret**: a password or token stored in GitHub's settings, which workflows can use but nobody can read back. *Like:* a locked key box that only the cleaner's code opens.
