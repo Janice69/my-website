@@ -42,12 +42,15 @@ computers (GitHub Actions) and reports back on the issue. Your laptop can be off
    `bug` or `chore` label, and that label decides the agent's route through `/sdlc`
    (a feature gets a spec and a design; a bug or chore gets a short `issue.md`).
 2. Read it over. Make sure the "Acceptance criteria" or "Done when" lines say what you want.
+   Never add the label to an issue you haven't read: anyone can open an issue on a public
+   repository, and the agent treats the issue's text as your approved request.
 3. Add the **`claude`** label. That is your "go", and counts as approving the request.
 4. The agent posts a comment on the issue and ticks it off stage by stage.
-5. When it's finished, the comment says what it built, in plain English, the check results,
-   anything that needs you, and a **Create pull request** link.
-6. Click the link, read the pull request, and merge it if you're happy. **The agent never
-   approves or merges.** That stays with you.
+5. When it's finished, the agent opens a pull request that closes the issue, and its comment
+   says what it built, in plain English, the check results, anything that needs you, and a
+   link to the pull request.
+6. Read the pull request and merge it if you're happy. **The agent never approves or merges.**
+   That stays with you.
 
 Want a change? Comment `@claude <what to change>` on the **pull request**, so the agent keeps
 working on the same branch. (An `@claude` comment on the issue starts again on a fresh branch.)

@@ -5,9 +5,11 @@
 #      "go": it counts as approving the request (the first of your two approvals).
 #   3. The agent picks the loop for the issue's type (feature, bug or chore), runs /sdlc on its
 #      own branch, and keeps one comment on the issue updated as it goes.
-#   4. When it's done, that comment has a plain-English summary and a "Create pull request"
-#      link. You open the pull request, review it and merge (your second approval).
-#      The agent can never approve or merge anything.
+#   4. When it's done, the agent opens a pull request ("Closes #<issue>") and the comment links
+#      to it with a plain-English summary. If this repo has agent-automerge.yml, everyday pull
+#      requests merge by themselves once CI and the AI review pass, and risky ones get the
+#      `needs-approval` label and wait for you. Without it, you review and merge.
+#      The agent itself never approves or merges.
 #
 #   Changes after that: comment `@claude <what to change>` on the pull request, so the agent
 #   keeps working on the same branch. (An @claude comment on the issue starts a fresh branch.)
@@ -25,15 +27,15 @@ on:
   pull_request_review:
     types: [submitted]
 
-# One agent run per issue or pull request at a time.
-concurrency:
-  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
-  cancel-in-progress: false
-
 jobs:
   # A request: someone with write access added the `claude` label to an issue.
   run-request:
     if: github.event_name == 'issues' && github.event.label.name == 'claude'
+    # One run per issue at a time. Set on the job (not the workflow) so that runs skipped by
+    # the `if:` above can't replace a request that is waiting its turn.
+    concurrency:
+      group: claude-request-${{ github.event.issue.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -62,8 +64,11 @@ jobs:
           # line for: anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           track_progress: true
+          # mcp__github__create_pull_request lets the agent open its own pull request, so the
+          # pull request's author is claude[bot] (which auto-merge looks for) and CI runs on it.
           claude_args: |
             --max-turns 200
+            --allowedTools "mcp__github__create_pull_request"
           prompt: |
             The owner has handed you GitHub issue #${{ github.event.issue.number }} in
             ${{ github.repository }} by adding the `claude` label. Read the issue and its comments.
@@ -82,12 +87,15 @@ jobs:
             3. Run `/sdlc <type> <work folder>` with these differences for a GitHub run:
                - Work on the branch this run already created. Do not create another one.
                - Skip `/test-e2e` (there is no browser here). List it under "Needs the owner".
-               - Stage 8: do not run `gh pr create`. Commit and push, save the pull request
-                 description to `<work folder>/pr.md`, and give a link that opens a new pull
-                 request from your branch into the default branch.
+               - Stage 8: commit and push, and save the pull request description to
+                 `<work folder>/pr.md`. Then open the pull request yourself with the
+                 `mcp__github__create_pull_request` tool, from your branch into the default
+                 branch, with that description as the body. Put `Closes #${{ github.event.issue.number }}`
+                 on its first line. Do not use `gh pr create`, and do not give a "Create PR" link.
+                 If you stopped to ask questions, or changed nothing, open no pull request.
                - Never merge, approve a pull request, or push to the default branch.
             4. Finish your comment with: the type you picked, what you built ("Explained simply"),
-               the check results, "Needs the owner", and the pull request link.
+               the check results, "Needs the owner", and the link to the pull request you opened.
 
   # A follow-up: someone with write access wrote @claude in a comment or review.
   follow-up:
@@ -95,6 +103,9 @@ jobs:
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude'))
+    concurrency:
+      group: claude-followup-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
