@@ -5,6 +5,7 @@ What changed in each release, in plain English. Newest first. `/document` adds e
 ## Unreleased
 
 ### Added
+- Hand a request to the agent from GitHub: open a Feature, Bug or Chore issue and add the `claude` label. The agent runs the loop and reports back on the issue with a link to open the pull request (`.github/workflows/claude.yml`, setup in `docs/afk.md`).
 - Agentic starter pack: instructions for Claude (`CLAUDE.md`), step-by-step commands (`/sdlc`, `/build`, `/review`…), safety guards, automatic checks on every pull request, and learning notes in `docs/learning/`.
 ### Changed
 ### Fixed
