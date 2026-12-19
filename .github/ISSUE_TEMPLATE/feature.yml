@@ -1,6 +1,6 @@
 name: Feature
 description: Something new the app should do
-labels: [feature, needs-triage]
+labels: [feature, needs-triage, agent]
 body:
   - type: textarea
     id: problem

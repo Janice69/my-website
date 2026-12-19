@@ -1,6 +1,6 @@
 name: Chore
 description: Upkeep that users won't notice (update packages, tidy code, improve docs)
-labels: [chore, needs-triage]
+labels: [chore, needs-triage, agent]
 body:
   - type: textarea
     id: what

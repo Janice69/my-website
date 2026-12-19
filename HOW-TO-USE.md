@@ -29,7 +29,7 @@ the next round. It's written for someone who **isn't a software engineer**.
 | Deploy | `/deploy staging`, then `/deploy production` |
 | Find out what a project is | `/prime` |
 | Hunt down a tricky bug | `/diagnosing-bugs` |
-| Hand a request to the agent from GitHub | open an issue, add the `claude` label (setup: `docs/afk.md`) |
+| Hand a request to the agent from GitHub | open an issue with the Feature, Bug or Chore form (setup: `docs/afk.md`) |
 | Leave it running while you're away | see `docs/afk.md` |
 
 **You approve twice:** the spec (what will be built) and the pull request (what was built).
