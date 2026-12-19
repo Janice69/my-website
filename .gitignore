@@ -2,3 +2,14 @@ node_modules/
 dist/
 .env
 .sites-runtime/
+
+# Added by the agentic starter
+.env.*
+!.env.example
+logs/
+tests/e2e/screenshots/
+test-results/
+playwright-report/
+.claude/settings.local.json
+coverage/
+.DS_Store
