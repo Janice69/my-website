@@ -53,7 +53,7 @@
       "published": true,
       "summary": "Live quizzes, polls and an appreciation board people join by phone. I built on an open-source quiz app to learn, and to skip the question limits of free tools like Mentimeter.",
       "image_url": "/covers/pingly.jpg",
-      "link": "https://pinglyquiz-vercel.vercel.app",
+      "link": "https://pinglyquiz.onrender.com",
       "github": "",
       "tags": ["Web app"]
     },
