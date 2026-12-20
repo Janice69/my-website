@@ -18,6 +18,30 @@ function move(list, index, by) {
   return next;
 }
 
+function readAsDataUrl(file) {
+  return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+}
+
+// Shrinks a big photo before upload (at most 1600 pixels wide or tall), so pictures load
+// fast for visitors and fit the hosting limits. GIFs are kept as they are.
+async function pictureData(file) {
+  if (file.type === 'image/gif' || typeof createImageBitmap !== 'function') return readAsDataUrl(file);
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && file.size < 900_000) return readAsDataUrl(file);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const png = file.type === 'image/png' ? canvas.toDataURL('image/png') : '';
+  return png && png.length < 1_600_000 ? png : canvas.toDataURL('image/jpeg', 0.85);
+}
+
+async function uploadPicture(file) {
+  const dataUrl = await pictureData(file);
+  if (IS_PREVIEW) return dataUrl;
+  return (await api('/api/upload', { dataUrl })).url;
+}
+
 function Field({ label, hint, wide, children }) {
   return <label className={wide ? 'field wide' : 'field'}><span>{label}{hint && <small> {hint}</small>}</span>{children}</label>;
 }
@@ -87,17 +111,11 @@ function ItemEditor({ content, itemId, save, close, setMessage }) {
   const [uploading, setUploading] = useState(false);
   const set = (changes) => setItem({ ...item, ...changes });
 
-  const upload = (file) => {
+  const upload = async (file) => {
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { setMessage('Please use a picture under 5 MB.'); return; }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (IS_PREVIEW) { set({ image_url: reader.result }); return; }
-      setUploading(true);
-      try { const result = await api('/api/upload', { dataUrl: reader.result }); set({ image_url: result.url }); setMessage(''); } catch (problem) { setMessage(problem.message); }
-      setUploading(false);
-    };
-    reader.readAsDataURL(file);
+    setUploading(true);
+    try { set({ image_url: await uploadPicture(file) }); setMessage(''); } catch (problem) { setMessage(problem.message || 'That picture could not be uploaded.'); }
+    setUploading(false);
   };
 
   const submit = async (event) => {
@@ -136,7 +154,7 @@ function ItemEditor({ content, itemId, save, close, setMessage }) {
           <label className="btn upload">{uploading ? 'Uploading…' : 'Upload cover picture'}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => upload(e.target.files?.[0])} /></label>
           {item.image_url && <button type="button" className="link-button" onClick={() => set({ image_url: '' })}>Remove picture</button>}
         </div>
-        <p className="hint">PNG, JPG, WebP or GIF, under 5 MB. A wide screenshot works best.</p>
+        <p className="hint">PNG, JPG, WebP or GIF. Big photos are shrunk for you. A wide screenshot works best.</p>
       </section>
       <section className="panel form-grid">
         <h2>Links and tags</h2>
@@ -238,14 +256,9 @@ const SITE_FIELDS = [
 function PagePanel({ content, save, setMessage }) {
   const [site, setSite] = useState(content.site);
   useEffect(() => setSite(content.site), [content.site]);
-  const upload = (file) => {
+  const upload = async (file) => {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (IS_PREVIEW) { setSite({ ...site, avatar: reader.result }); return; }
-      try { const result = await api('/api/upload', { dataUrl: reader.result }); setSite({ ...site, avatar: result.url }); } catch (problem) { setMessage(problem.message); }
-    };
-    reader.readAsDataURL(file);
+    try { setSite({ ...site, avatar: await uploadPicture(file) }); } catch (problem) { setMessage(problem.message || 'That picture could not be uploaded.'); }
   };
   return (
     <>

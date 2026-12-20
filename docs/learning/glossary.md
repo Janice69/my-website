@@ -34,3 +34,9 @@ Format: **Term**: what it is, in one sentence. *Like:* an everyday comparison.
 **Upload folder** (`data/uploads/`): where pictures you upload in the admin area are kept on the server. Back it up together with `data/content.json`. *Like:* the photo album that goes with your notebook.
 
 **Reduced motion**: a phone or computer setting for people who find animation uncomfortable. When it's on, the walking animals stand still. *Like:* a "do not disturb" sign the site respects.
+
+**Cloudflare Worker**: a small program that Cloudflare runs on its own computers around the world, close to each visitor. Your website's server part runs as one. *Like:* a shop assistant who stands in every branch at once.
+
+**D1**: Cloudflare's database, where your site's text, items and uploaded pictures are kept. *Like:* a filing cabinet that stays put even when the shop is redecorated.
+
+**Wrangler**: Cloudflare's command-line tool for uploading a new version of a Worker. *Like:* the delivery van that takes the new shop display to the store.
