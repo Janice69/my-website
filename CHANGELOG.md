@@ -5,6 +5,7 @@ What changed in each release, in plain English. Newest first. `/document` adds e
 ## Unreleased
 
 ### Added
+- The site can now run on Cloudflare Workers (`worker/app.js`, `wrangler.jsonc`): content and uploaded pictures are kept in the Cloudflare D1 database, and big photos are shrunk before upload. Deploy steps are in `docs/deploy.md`.
 - New look (field notebook): home page with your intro, picture, walking duck, dog and bunny, and one Portfolio list whose cards open your live apps; filter buttons by type.
 - New "My journey" page (`/journey`) with your learning timeline.
 - Admin area rebuilt: items with order arrows and cover upload, types, journey steps, and page text. Uploaded pictures are saved as files in `data/uploads/`.

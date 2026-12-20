@@ -153,12 +153,13 @@ const IMAGE_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'we
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 // Turns an uploaded picture ("data:image/png;base64,...") into bytes and a file
-// extension, or explains why it was refused.
-export function decodeImage(dataUrl) {
+// extension, or explains why it was refused. Works on the Node server and on Cloudflare.
+export function decodeImage(dataUrl, maxBytes = MAX_UPLOAD_BYTES) {
   const match = /^data:(image\/[a-z+]+);base64,([A-Za-z0-9+/=]+)$/.exec(typeof dataUrl === 'string' ? dataUrl : '');
   if (!match || !IMAGE_TYPES[match[1]]) return { error: 'Please upload a PNG, JPG, WebP or GIF picture.' };
-  const bytes = Buffer.from(match[2], 'base64');
-  if (bytes.length === 0) return { error: 'That picture is empty.' };
-  if (bytes.length > MAX_UPLOAD_BYTES) return { error: 'Please use a picture under 5 MB.' };
-  return { bytes, extension: IMAGE_TYPES[match[1]] };
+  const binary = atob(match[2]);
+  if (binary.length === 0) return { error: 'That picture is empty.' };
+  if (binary.length > maxBytes) return { error: `Please use a picture under ${Math.floor(maxBytes / 100000) / 10} MB.` };
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  return { bytes, base64: match[2], extension: IMAGE_TYPES[match[1]], contentType: match[1] };
 }

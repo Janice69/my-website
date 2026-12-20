@@ -1,0 +1,17 @@
+// Settings for running the site on Cloudflare Workers (see docs/deploy.md).
+// Secrets (ADMIN_EMAIL, ADMIN_PASSWORD, SESSION_SECRET) are set on Cloudflare, never here.
+{
+  "name": "janice-portfolio",
+  "main": "worker/app.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/uploads/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "janice-portfolio-content", "database_id": "b722f31e-7160-4a1e-83df-a2d32c5f9a8f" }
+  ],
+  "observability": { "enabled": true }
+}
