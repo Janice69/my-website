@@ -33,46 +33,11 @@ cd ../myapp-afk && claude -p "/sdlc .scratch/<slug>" --permission-mode acceptEdi
 
 ## Option 2: from a GitHub issue (GitHub repos only)
 
-You write the request as a GitHub issue. The agent runs the whole loop on GitHub's own
-computers (GitHub Actions) and reports back on the issue. Your laptop can be off.
-
-**How a request flows**
-
-1. Open an issue with the **Feature**, **Bug** or **Chore** form. The form adds the `feature`,
-   `bug` or `chore` label, and that label decides the agent's route through `/sdlc`
-   (a feature gets a spec and a design; a bug or chore gets a short `issue.md`).
-2. Read it over. Make sure the "Acceptance criteria" or "Done when" lines say what you want.
-3. Add the **`claude`** label. That is your "go", and counts as approving the request.
-4. The agent posts a comment on the issue and ticks it off stage by stage.
-5. When it's finished, the comment says what it built, in plain English, the check results,
-   anything that needs you, and a **Create pull request** link.
-6. Click the link, read the pull request, and merge it if you're happy. **The agent never
-   approves or merges.** That stays with you.
-
-Want a change? Comment `@claude <what to change>` on the **pull request**, so the agent keeps
-working on the same branch. (An `@claude` comment on the issue starts again on a fresh branch.)
-If the agent asked questions instead of building, add the answers to the issue, then remove and
-re-add the `claude` label.
-
-**One-time setup** (about 10 minutes, needs admin rights on the repository)
-
-1. Install the [Claude GitHub App](https://github.com/apps/claude) on the repository.
-2. On your laptop, run `claude setup-token` and copy the token it prints. It uses your Claude
-   subscription. (Paying per use with an API key works too: see the comment at the top of
-   `.github/workflows/claude.yml`.)
-3. In the repository on GitHub: **Settings → Secrets and variables → Actions → New repository
-   secret**. Name it `CLAUDE_CODE_OAUTH_TOKEN` and paste the token. Never put it in a file.
-4. In **Issues → Labels**, create a label called `claude`.
-5. Merge the pull request that adds `.github/workflows/claude.yml`.
-
-Things to know:
-- Only people with write access to the repository can start the agent.
-- Each run uses your Claude subscription and GitHub Actions minutes (free on public
-  repositories, a monthly allowance on private ones).
-- A run stops after 2 hours. The `/sdlc` limits below still apply.
-- The browser tests (`/test-e2e`) don't run on GitHub. The agent lists them for you to run.
-
-Other cloud options: a Claude Code cloud session or `/schedule`, started from the Claude app.
+The agent runs on GitHub's own computers (GitHub Actions), then opens a pull request:
+- **Claude GitHub app** (`.github/workflows/claude.yml`): open an issue with the Feature, Bug or Chore form and Claude starts by itself, because the form adds the `agent` label. You can also add that label to any issue, or write `@claude` in an issue or comment. Claude runs `/sdlc`, reports back on the issue, and opens a pull request. Only the repository owner (you) can start a run. Each issue filed this way uses Claude credits. To file one without starting Claude, remove the `agent` label before you submit it.
+- **Review and merge** the pull request yourself. The agent never approves or merges. Want a change? Comment `@claude <what to change>` on the pull request.
+- Setup, once per repository: install the Claude GitHub app, add the `CLAUDE_CODE_OAUTH_TOKEN` repository secret (`claude setup-token`), and create the `agent` label. This repo has all three.
+- **Claude Code cloud sessions or `/schedule`:** start the run from the Claude app.
 
 Check with IT before putting work code on GitHub or in the cloud.
 

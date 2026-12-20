@@ -13,6 +13,7 @@ What changed in each release, in plain English. Newest first. `/document` adds e
 - Hand a request to the agent from GitHub: open a Feature, Bug or Chore issue and add the `claude` label. The agent runs the loop and reports back on the issue with a link to open the pull request (`.github/workflows/claude.yml`, setup in `docs/afk.md`).
 - Agentic starter pack: instructions for Claude (`CLAUDE.md`), step-by-step commands (`/sdlc`, `/build`, `/review`…), safety guards, automatic checks on every pull request, and learning notes in `docs/learning/`.
 ### Changed
+- Issue agent now matches the starter pack: filing a Feature, Bug or Chore issue adds the `agent` label and starts Claude (owner only), and Claude opens the pull request itself. Replaces the `claude` label step.
 - The About and Projects pages and project detail pages are gone; their old addresses lead home. Older `data/content.json` files are upgraded automatically.
 ### Fixed
 ### Security

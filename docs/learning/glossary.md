@@ -25,7 +25,7 @@ Format: **Term**: what it is, in one sentence. *Like:* an everyday comparison.
 
 **Workflow file**: a file in `.github/workflows/` that tells GitHub Actions what to do and when. *Like:* a recipe card pinned in the kitchen.
 
-**Label**: a coloured tag on a GitHub issue. Adding the `claude` label hands the issue to the agent. *Like:* a sticky note saying "for Sam" on a folder.
+**Label**: a coloured tag on a GitHub issue. Adding the `agent` label hands the issue to the agent. *Like:* a sticky note saying "for Sam" on a folder.
 
 **Repository secret**: a password or token stored in GitHub's settings, which workflows can use but nobody can read back. *Like:* a locked key box that only the cleaner's code opens.
 
