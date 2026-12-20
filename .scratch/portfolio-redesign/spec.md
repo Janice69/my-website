@@ -1,79 +1,71 @@
-# feature: Notebook redesign with self-managed categories
+# feature: Notebook redesign with a self-managed portfolio
 
-**Status:** needs-owner-approval
+**Status:** approved by Janice on 2026-12-20 (decision card in the project thread).
+Mockups: https://claude.ai/artifact/7RBYewiuW47rF2FLjQ1hsd (Home page, My journey, Admin pages)
 
 ## Why
 
-Most visitors will arrive from Janice's LinkedIn profile, often on a phone, and give the
-site under a minute. The current look feels childish, and the page opens with general
-cards before showing any work. Janice also wants to run the site herself without any
-code: add a project, video or experiment, choose where it shows, and publish it.
+Most visitors arrive from Janice's LinkedIn profile, often on a phone, and give the site
+under a minute. The old look felt childish and opened with general cards before any work.
+Janice also wants to run the site herself without code: add an app, video or creative
+piece, tag it, publish it.
 
 ## Who uses it
 
 - **Visitors** (recruiters, hiring managers, people she meets): see who she is, what she
-  builds and how to reach her.
+  builds, try it, and reach her.
 - **Janice** (the only admin): signs in at `/admin` to manage everything.
 
-## What visitors see
+## Home page (`/`)
 
-The "Field notebook" look chosen from the mockups
-(https://claude.ai/artifact/7RBYewiuW47rF2FLjQ1hsd#artboard-Notebook):
-grid-paper top section, serif headings, small handwritten notes, the watercolour avatar
-as a taped photo.
+"Field notebook" look: grid paper, serif headings, small handwritten notes.
 
-Home page, top to bottom:
+1. **Hero**: "hi, I'm Janice", heading "A curious builder of *useful and fun things.*", the
+   line "Data analyst by day, builder by curiosity. I like turning repetitive work into
+   something automatic, and trying creative ideas with AI.", buttons "See what I've built"
+   and "LinkedIn", and her first-site avatar as a taped polaroid with a "now building" caption.
+2. **Walking doodles**: a duck, a dog and a bunny walk across under the hero. They stay
+   still for people who ask for reduced motion.
+3. **Portfolio**: one list of cards with filter chips (All, then each type that has
+   published items). Each card: cover picture, status and type, title, one line, tags, and
+   "Open ↗" (or "Watch ↗" for videos). Tapping a card opens the item's link in a new tab.
+   There are no write-up pages.
+4. **Contact**: "Let's build something useful." with LinkedIn, plus Email and CV when set.
 
-1. **Intro**: a short greeting, a one-line pitch, a short paragraph, and two buttons
-   (see my work, LinkedIn). All of it can be edited in the admin area.
-2. **Now building** note: a short line about what she's working on now, such as the
-   HDB resale project. It can be edited and hidden.
-3. **One section per category**, in the order Janice sets, for example
-   "Things I've built" (projects), "Videos" and "Playground". Each section shows that
-   category's published items as cards.
-4. **How I got here**: her logistics → Excel → data → AI story, editable.
-5. **Contact**: LinkedIn, email and CV links, editable.
+## My journey page (`/journey`)
 
-Each item has its own page with its cover, the story (why, what she built, what she
-learned), tags, links (live site, GitHub) and, for videos, the video playing on the page.
+Heading "I didn't know what I liked, *so I tried things.*" and the line "This is my
+learning journey, not my CV. Each step taught me a little more about what I enjoy, and
+gave me one more skill to build with." Then a timeline of steps; each has a year, a
+"picked up" label, a title, the role and place, a short story and a handwritten
+"what I learned" note. Ends with "See what it turned into." and a link to the portfolio.
+Starting steps come from her LinkedIn and her own words (GEODIS 2011 → AI team 2026).
 
-There is no Power BI or VBA section, because that work belongs to her employer. Power BI
-and data skills appear in the intro and the story instead.
+## Admin (`/admin`), no code needed
 
-## What Janice can do in the admin area, without code
+- **Items**: add, edit, delete, publish or keep as draft, move up or down. Fields: title,
+  type, status (Live, In progress, Coming soon), one-line summary, cover picture upload,
+  where the card opens (app or YouTube link), optional GitHub link, tags.
+- **Types**: add, rename, hide. Starts with Apps, Videos, Creative.
+- **Journey**: add, edit, delete and reorder steps.
+- **Page text**: hero text, "now building" caption, LinkedIn, email and CV links.
 
-- **Categories**: add, rename, reorder, hide or delete a category, and set its heading
-  and short handwritten note. Starts with: Projects, Videos, Playground.
-- **Items**: add, edit, delete, publish or hide. Each item has a title, category,
-  status (Live, In progress, Coming soon), one-line summary, longer story, cover image
-  upload, gallery images, tags, live link, GitHub link and video link.
-- **Order**: move items up and down inside a category, and mark one item as featured.
-- **Page text**: intro, avatar, now-building note, story and contact links.
-- **Preview**: see an item as visitors will before publishing it.
+## Never shown
+
+Power BI or VBA work files (employer-owned), TidyGrid Recon, the Singapore resale home
+finder, "no computer science degree".
+
+## Starting content
+
+Insights Buddy, Solve the Case, Pingly and Human Bingo (all Live, real screenshots, links to
+the live apps only), plus a draft video slot.
 
 ## Acceptance criteria
 
-- [ ] The home page matches the chosen notebook look on desktop and on an Android phone.
-- [ ] A new category added in the admin area shows on the home page without code changes.
-- [ ] A YouTube or Vimeo link on an item plays on that item's page.
-- [ ] Hidden categories, and draft items, never show to visitors.
-- [ ] Existing content (Human Bingo, Pingly, About text) carries over without loss.
-- [ ] Every admin change is saved to `data/content.json`. There is still no database.
-- [ ] The text is readable (good contrast), and the site works with a keyboard.
-- [ ] `npm run build` and `npm audit --audit-level=high` pass, and the browser tests in
-      `tests/e2e/` are updated and pass.
-
-## Not in this change
-
-- Pulling projects in automatically from GitHub (an option for later, see below).
-- A blog, more than one admin, or a database.
-- Hosting and going live (see `docs/deploy.md`).
-
-## Open questions for Janice
-
-1. **GitHub import:** should the admin area have an "Import from GitHub" button that
-   lists your public repositories and fills in a draft item from one? It saves typing,
-   and you'd still review each draft before publishing. Suggested: later, as a second step.
-2. **Project details:** a one-line description and a link for Insights Buddy, Rec,
-   Sherlock Holmes and the HDB resale project. These go in through the admin area after the
-   build, so they don't block it.
+- [ ] Home and journey pages match the mockups on desktop and on a phone-sized screen.
+- [ ] A type added in the admin area shows as a filter chip once it has a published item.
+- [ ] Hidden types and draft items never reach visitors (not even in the API response).
+- [ ] Cards open the item's link in a new tab.
+- [ ] Uploaded cover pictures are saved as files; only images under 5 MB are accepted.
+- [ ] An old `data/content.json` (with `about` and `projects`) still loads, converted.
+- [ ] Walking doodles stop when the visitor prefers reduced motion.

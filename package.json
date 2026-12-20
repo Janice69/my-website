@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:preview": "VITE_PREVIEW=1 vite build --base ./ --outDir dist-preview",
     "preview": "vite preview",
-    "start": "node --env-file=.env server.js"
+    "start": "node --env-file=.env server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
