@@ -1,62 +1,95 @@
 {
-  "about": {
-    "eyebrow": "Analytics • Automation • AI",
-    "headline": "Hi, I’m Janice",
-    "body": "I studied logistics, but the work felt monotonous and I wasn’t sure what I wanted to do next. A book nudged me to pay attention to what I did well in everyday life. At the time, Excel was the skill people around me seemed to value—and I enjoyed using it.\n\nThat small clue led to dashboards, Power BI, VBA, process automation, and a growing curiosity about AI. Agentic AI and vibe coding gave me a way to turn ideas into working prototypes, even while I’m still improving my engineering foundations.\n\nThese days I’m exploring how analytics, automation, and AI can make everyday work better. I learn by building, documenting what I learn, and leaving each project a little clearer than I found it."
+  "site": {
+    "kicker": "hi, I’m Janice",
+    "headline": "A curious builder of",
+    "headline_em": "useful and fun things.",
+    "intro": "Data analyst by day, builder by curiosity. I like turning repetitive work into something automatic, and trying creative ideas with AI.",
+    "avatar": "/janice-avatar-polaroid.jpg",
+    "now_building": "my first video",
+    "linkedin": "https://www.linkedin.com/in/janice-chew-38b26b116/",
+    "email": "",
+    "cv": "",
+    "portfolio_note": "tap a card to try it live",
+    "journey_kicker": "my learning journey",
+    "journey_headline": "I didn’t know what I liked,",
+    "journey_headline_em": "so I tried things.",
+    "journey_intro": "This is my learning journey, not my CV. Each step taught me a little more about what I enjoy, and gave me one more skill to build with."
   },
-  "projects": [
+  "types": [
+    { "id": "app", "name": "Apps", "label": "app", "hidden": false },
+    { "id": "video", "name": "Videos", "label": "video", "hidden": false },
+    { "id": "creative", "name": "Creative", "label": "creative", "hidden": false }
+  ],
+  "items": [
     {
-      "id": "human-bingo",
-      "title": "Human Bingo",
-      "slug": "human-bingo",
-      "content_type": "project",
-      "summary": "A phone-friendly team-building game that replaces paper cards with a little more fun.",
-      "status": "Deployed",
-      "statusTone": "green",
-      "accent": "peach",
-      "icon": "✦",
-      "motivation": "I needed a human bingo activity for a team-building session and wanted to avoid printing, handing out, and keeping paper cards.",
-      "built": "A mobile-first bingo app where people can find matching teammates, mark squares, and play together from their phones.",
-      "contribution": "I shaped the interaction, built the prototype end to end, and iterated on the experience with the help of AI coding tools.",
-      "tools": [
-        "Vibe coding",
-        "Responsive web",
-        "Cloudflare Workers"
-      ],
-      "learned": "My first vibe-coding project taught me how quickly a clear, small problem can become a useful working prototype—and where I still need to slow down and understand the underlying code.",
-      "demo": "https://janice69-human-bingo.cslj87.workers.dev/",
-      "github": "https://github.com/Janice69/Janice69-human-bingo",
-      "image_url": "/covers/analytics-still-life.png",
+      "id": "insights-buddy",
+      "title": "Insights Buddy",
+      "type": "app",
+      "status": "Live",
       "published": true,
-      "sort_order": 1
+      "summary": "Upload a spreadsheet and an AI buddy cleans it up and drafts a dashboard. Inspired by a project at work, rebuilt from scratch the way I wanted it.",
+      "image_url": "/covers/insightbuddy.jpg",
+      "link": "https://insightbuddy.pages.dev",
+      "github": "",
+      "tags": ["AI", "Data"]
+    },
+    {
+      "id": "solve-the-case",
+      "title": "Solve the Case",
+      "type": "app",
+      "status": "Live",
+      "published": true,
+      "summary": "A detective game where AI plays the suspects from three Sherlock Holmes stories. I love detective games and wanted to try RAG, so I put the two together.",
+      "image_url": "/covers/sherlock.jpg",
+      "link": "https://sherlock-solve-the-case.cslj87.workers.dev",
+      "github": "",
+      "tags": ["AI", "Game"]
     },
     {
       "id": "pingly",
       "title": "Pingly",
-      "slug": "pingly",
-      "content_type": "project",
-      "summary": "A playful polling and appreciation app with music, custom avatars, and a gratitude board.",
-      "status": "In development",
-      "statusTone": "purple",
-      "accent": "lavender",
-      "icon": "♫",
-      "motivation": "I wanted to create my own polling experience, add music, and go beyond the question limits I had run into elsewhere.",
-      "built": "A redesigned polling experience with custom avatars, an original penguin mascot called Pingly, music generated with Suno, and a gratitude board with uploads.",
-      "contribution": "I redesigned the experience, created the visual direction and custom assets, extended the existing app, and guided AI coding tools through the changes.",
-      "tools": [
-        "React",
-        "Supabase",
-        "Suno",
-        "GitHub"
-      ],
-      "learned": "Pingly taught me what it feels like to build on an existing codebase: understanding its database and architecture, making focused GitHub commits, and asking AI tools to work with the system that is already there. I built on the open-source project below rather than creating the original platform from scratch.",
-      "demo": "https://pinglyquiz-vercel.vercel.app/",
-      "github": "https://github.com/Janice69/pinglyquiz",
-      "credit": "Original project: Lawndlwd/quizz",
-      "creditUrl": "https://github.com/Lawndlwd/quizz",
-      "image_url": "/covers/automation-system.png",
+      "type": "app",
+      "status": "Live",
       "published": true,
-      "sort_order": 2
+      "summary": "Live quizzes, polls and an appreciation board people join by phone. I built on an open-source quiz app to learn, and to skip the question limits of free tools like Mentimeter.",
+      "image_url": "/covers/pingly.jpg",
+      "link": "https://pinglyquiz-vercel.vercel.app",
+      "github": "",
+      "tags": ["Web app"]
+    },
+    {
+      "id": "human-bingo",
+      "title": "Human Bingo",
+      "type": "app",
+      "status": "Live",
+      "published": true,
+      "summary": "A phone-friendly bingo game I built for my company’s team-building event.",
+      "image_url": "/covers/bingo.jpg",
+      "link": "https://janice69-human-bingo.cslj87.workers.dev",
+      "github": "",
+      "tags": ["Web app"]
+    },
+    {
+      "id": "first-video",
+      "title": "My first video",
+      "type": "video",
+      "status": "Coming soon",
+      "published": false,
+      "summary": "Opens straight on YouTube.",
+      "image_url": "",
+      "link": "",
+      "github": "",
+      "tags": ["Video"]
     }
+  ],
+  "journey": [
+    { "id": "j-2011", "year": "2011", "picked_up": "Learned: what I don’t like", "title": "Trying logistics", "where": "Logistics Specialist · GEODIS", "story": "I didn’t know what I liked yet. Standing for an hour scanning delivery orders made one thing very clear: manual, repetitive work is not for me.", "learned": "manual work drains me" },
+    { "id": "j-2013", "year": "2013", "picked_up": "Picked up: Excel", "title": "Trying finance", "where": "Finance Officer · DHL Supply Chain", "story": "This is where I learned a lot of Excel, and that part was fun. The rest of the job felt boring.", "learned": "the fun part was always the spreadsheet" },
+    { "id": "j-2016", "year": "2016", "picked_up": "Picked up: Excel dashboards", "title": "More Excel, please", "where": "Supply Chain Coordinator · Takeda Pharmaceuticals", "story": "More Excel files, PowerPoint decks, and my first Excel dashboards.", "learned": "I’m actually quite good at this" },
+    { "id": "j-2017-book", "year": "2017", "picked_up": "Realised: play to my strengths", "title": "A book, and a decision", "where": "A turning point", "story": "A book told me to look for what I’m already strong at. For me that was clearly Excel, so I started applying for Excel jobs on purpose.", "learned": "find your strength, then follow it", "highlight": true },
+    { "id": "j-2017", "year": "2017", "picked_up": "Picked up: Power Pivot, Power BI", "title": "Meeting Power BI", "where": "Regional Supply Chain Analyst · Save the Children", "story": "I went deeper into Excel with Power Pivot and used it to automate other people’s work. I also built my first Power BI dashboard, used by 14 country offices.", "learned": "automation makes other people’s days easier too" },
+    { "id": "j-2019", "year": "2019", "picked_up": "Picked up: VBA", "title": "Where coding came in", "where": "Service and Reporting Analyst · NEC Asia Pacific", "story": "With my Excel and dashboard experience, I met my first real code: VBA. We used it to automate everything we could.", "learned": "a little code goes a long way" },
+    { "id": "j-2023", "year": "2023", "picked_up": "Picked up: DAX, Python", "title": "Going deep on Power BI", "where": "Senior Analyst · CPF Board", "story": "Hired to work on Power BI. I learned DAX, worked through tricky cases, and started automating with Python instead of VBA.", "learned": "I really love visualising data" },
+    { "id": "j-2026", "year": "2026", "picked_up": "Picking up: AI tools, web apps", "title": "Learning AI", "where": "AI team · CPF Board", "story": "I joined a team exploring AI. I learned to build web apps with AI, including this website.", "learned": "I learn fastest by building", "current": true }
   ]
 }
